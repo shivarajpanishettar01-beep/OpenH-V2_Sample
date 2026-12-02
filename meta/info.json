@@ -1,0 +1,363 @@
+{
+    "codebase_version": "v3.0",
+    "fps": 30,
+    "features": {
+        "action": {
+            "dtype": "float32",
+            "shape": [
+                6
+            ],
+            "names": [
+                "x",
+                "y",
+                "z",
+                "roll",
+                "pitch",
+                "yaw"
+            ],
+            "info": {
+                "frame": "base",
+                "point": "probe tip",
+                "units": "m, rad",
+                "rotation": "extrinsic xyz euler, R = Rz(yaw) Ry(pitch) Rx(roll)"
+            },
+            "fps": 30
+        },
+        "observation.images.ultrasound": {
+            "dtype": "video",
+            "shape": [
+                480,
+                640,
+                3
+            ],
+            "names": [
+                "height",
+                "width",
+                "channels"
+            ],
+            "info": {
+                "video.fps": 30.0,
+                "video.height": 480,
+                "video.width": 640,
+                "video.channels": 3,
+                "video.codec": "av1",
+                "video.pix_fmt": "yuv420p",
+                "video.is_depth_map": false,
+                "has_audio": false
+            }
+        },
+        "observation.images.tpv_camera": {
+            "dtype": "video",
+            "shape": [
+                480,
+                640,
+                3
+            ],
+            "names": [
+                "height",
+                "width",
+                "channels"
+            ],
+            "info": {
+                "video.fps": 30.0,
+                "video.height": 480,
+                "video.width": 640,
+                "video.channels": 3,
+                "video.codec": "av1",
+                "video.pix_fmt": "yuv420p",
+                "video.is_depth_map": false,
+                "has_audio": false
+            }
+        },
+        "observation.images.wrist_camera": {
+            "dtype": "video",
+            "shape": [
+                480,
+                640,
+                3
+            ],
+            "names": [
+                "height",
+                "width",
+                "channels"
+            ],
+            "info": {
+                "video.fps": 30.0,
+                "video.height": 480,
+                "video.width": 640,
+                "video.channels": 3,
+                "video.codec": "av1",
+                "video.pix_fmt": "yuv420p",
+                "video.is_depth_map": false,
+                "has_audio": false
+            }
+        },
+        "observation.state": {
+            "dtype": "float32",
+            "shape": [
+                6
+            ],
+            "names": [
+                "shoulder_pan_joint",
+                "shoulder_lift_joint",
+                "elbow_joint",
+                "wrist_1_joint",
+                "wrist_2_joint",
+                "wrist_3_joint"
+            ],
+            "fps": 30
+        },
+        "observation.meta.force_torque": {
+            "dtype": "float32",
+            "shape": [
+                6
+            ],
+            "names": [
+                "fx",
+                "fy",
+                "fz",
+                "tx",
+                "ty",
+                "tz"
+            ],
+            "info": {
+                "sensor": "robot_tcp_ft",
+                "units": "N + Nm",
+                "frame": "probe tip",
+                "definition": "external wrench on the probe, moments about the tip; Fz < 0 when pressing into tissue"
+            },
+            "fps": 30
+        },
+        "observation.meta.probe_type": {
+            "dtype": "string",
+            "shape": [
+                1
+            ],
+            "names": [
+                "company_model_endwith'linear'_or_'convex'"
+            ],
+            "fps": 30
+        },
+        "observation.meta.probe_acquisition_param": {
+            "dtype": "float32",
+            "shape": [
+                6
+            ],
+            "names": [
+                "center_frequency_mhz",
+                "num_elements",
+                "imaging_depth_cm",
+                "linear_fov_mm",
+                "convex_radius_mm",
+                "convex_fov_deg"
+            ],
+            "fps": 30
+        },
+        "observation.meta.usimg_org_resolution": {
+            "dtype": "int32",
+            "shape": [
+                2
+            ],
+            "names": [
+                "height",
+                "width"
+            ],
+            "fps": 30
+        },
+        "observation.meta.tpv_cali_mtx": {
+            "dtype": "float32",
+            "shape": [
+                7
+            ],
+            "names": [
+                "tx_m",
+                "ty_m",
+                "tz_m",
+                "qx",
+                "qy",
+                "qz",
+                "qw"
+            ],
+            "info": {
+                "definition": "T_base_camera (TPV colour optical frame)"
+            },
+            "fps": 30
+        },
+        "observation.meta.wrist_cali_mtx": {
+            "dtype": "float32",
+            "shape": [
+                7
+            ],
+            "names": [
+                "tx_m",
+                "ty_m",
+                "tz_m",
+                "qx",
+                "qy",
+                "qz",
+                "qw"
+            ],
+            "info": {
+                "definition": "T_flange_camera (wrist colour optical frame)"
+            },
+            "fps": 30
+        },
+        "observation.meta.probe_cali_mtx": {
+            "dtype": "float32",
+            "shape": [
+                7
+            ],
+            "names": [
+                "tx_m",
+                "ty_m",
+                "tz_m",
+                "qx",
+                "qy",
+                "qz",
+                "qw"
+            ],
+            "info": {
+                "definition": "probe tip in the robot flange frame"
+            },
+            "fps": 30
+        },
+        "instruction.text": {
+            "dtype": "string",
+            "shape": [
+                1
+            ],
+            "names": [
+                "instruction_text"
+            ],
+            "fps": 30
+        },
+        "instruction.task": {
+            "dtype": "string",
+            "shape": [
+                1
+            ],
+            "names": [
+                "instruction_task"
+            ],
+            "fps": 30
+        },
+        "instruction.sub_task": {
+            "dtype": "string",
+            "shape": [
+                1
+            ],
+            "names": [
+                "instruction_sub_task"
+            ],
+            "fps": 30
+        },
+        "instruction.phantom": {
+            "dtype": "string",
+            "shape": [
+                1
+            ],
+            "names": [
+                "instruction_phantom"
+            ],
+            "fps": 30
+        },
+        "instruction.cmd_sets": {
+            "dtype": "string",
+            "shape": [
+                1
+            ],
+            "names": [
+                "instruction_cmd_sets"
+            ],
+            "fps": 30
+        },
+        "observation.meta.status": {
+            "dtype": "string",
+            "shape": [
+                1
+            ],
+            "names": null,
+            "fps": 30
+        },
+        "observation.meta.failure_class": {
+            "dtype": "string",
+            "shape": [
+                1
+            ],
+            "names": null,
+            "fps": 30
+        },
+        "observation.meta.step_description": {
+            "dtype": "string",
+            "shape": [
+                1
+            ],
+            "names": null
+        },
+        "observation.meta.phase": {
+            "dtype": "string",
+            "shape": [
+                1
+            ],
+            "names": null,
+            "fps": 30
+        },
+        "observation.meta.gesture": {
+            "dtype": "string",
+            "shape": [
+                1
+            ],
+            "names": null,
+            "fps": 30
+        },
+        "timestamp": {
+            "dtype": "float32",
+            "shape": [
+                1
+            ],
+            "names": null
+        },
+        "frame_index": {
+            "dtype": "int64",
+            "shape": [
+                1
+            ],
+            "names": null
+        },
+        "episode_index": {
+            "dtype": "int64",
+            "shape": [
+                1
+            ],
+            "names": null
+        },
+        "index": {
+            "dtype": "int64",
+            "shape": [
+                1
+            ],
+            "names": null
+        },
+        "task_index": {
+            "dtype": "int64",
+            "shape": [
+                1
+            ],
+            "names": null
+        }
+    },
+    "total_episodes": 5,
+    "total_frames": 4463,
+    "total_tasks": 5,
+    "chunks_size": 1000,
+    "data_files_size_in_mb": 100,
+    "video_files_size_in_mb": 200,
+    "data_path": "data/chunk-{chunk_index:03d}/file-{file_index:03d}.parquet",
+    "video_path": "videos/{video_key}/chunk-{chunk_index:03d}/file-{file_index:03d}.mp4",
+    "robot_type": "ur7e_telemed_probe",
+    "splits": {
+        "train": "0:2",
+        "recovery": "2:4",
+        "failure": "4:5"
+    }
+}
